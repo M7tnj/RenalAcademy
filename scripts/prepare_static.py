@@ -15,8 +15,10 @@ DST = os.path.join(ROOT, "renal-static")
 
 if os.path.exists(DST):
     shutil.rmtree(DST)
+# "renal-static" must be excluded: when the app lives at the repository root,
+# DST is inside SRC and copytree would otherwise recurse into its own output.
 shutil.copytree(SRC, DST, ignore=shutil.ignore_patterns(
-    "node_modules", ".next", ".data", "out", ".git", "*.log"))
+    "node_modules", ".next", ".data", "out", ".git", "renal-static", "*.log"))
 
 api = os.path.join(DST, "src", "app", "api")
 if os.path.exists(api):
@@ -43,7 +45,7 @@ type Stored = AccountUser & { hash: string };
 
 function readUsers(): Record<string, Stored> {
   try {
-    return JSON.parse(window.localStorage.getItem(SESSION_KEY.replace("session", "users")) || "{}");
+    return JSON.parse(window.localStorage.getItem(USERS_KEY) || "{}");
   } catch {
     return {};
   }
