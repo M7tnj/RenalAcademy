@@ -1,0 +1,25 @@
+{
+  "schema": {
+    "resources": "library resources: title, kind, tier, url, note, verification",
+    "units": "51 teaching units: id, module, title, minutes, counts",
+    "questions": "assessment bank: id, module, level, stem, options, answer, explanation, source",
+    "cases": "sign-out cases: id, title, difficulty, steps, differential size",
+    "media": "real micrographs: key, title, license, artist, source page, units",
+    "lectures": "verified lecture videos: id, title, channel, module, unit, checked",
+    "tables": "guideline tables: id, module, title, source, rows",
+    "imageQuestions": "image-challenge items",
+    "patternQuestions": "IF pattern-match items"
+  },
+  "counts": {
+    "resources": 53,
+    "units": 51,
+    "questions": 44,
+    "cases": 6,
+    "media": 10,
+    "lectures": 98,
+    "tables": 10,
+    "image_questions": 10,
+    "pattern_questions": 8
+  },
+  "generatedAt": "2026-12-31T20:27:28.246Z"
+}

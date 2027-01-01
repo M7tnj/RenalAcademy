@@ -1,0 +1,52 @@
+id,module,title,minutes,keyPoints,traps,paragraphs,resources
+M1U1,1,The nephron and the glomerular filtration barrier,75,5,3,4,3
+M1U2,1,"Triage, adequacy, and tissue allocation",60,5,3,4,3
+M1U3,1,"Light microscopy: stains, patterns, and the index lesions",80,5,3,4,3
+M1U4,1,Immunofluorescence: the second axis,85,5,3,4,3
+M1U5,1,Electron microscopy: the third axis,80,5,3,4,3
+M2U1,2,Minimal change disease,70,5,3,4,3
+M2U2,2,FSGS and its variants,90,5,3,4,3
+M2U3,2,Membranous nephropathy and the antigen era,90,5,3,4,4
+M2U4,2,Inherited podocytopathies,65,5,3,4,3
+M3U1,3,Diabetic kidney disease,85,5,3,4,3
+M3U2,3,Vascular disease and hypertensive nephrosclerosis,70,5,3,4,2
+M3U3,3,Thrombotic microangiopathy,85,5,3,4,3
+M3U4,3,"Clinical correlation, CKD staging, and Gate Q1",75,5,3,4,3
+M4U1,4,IgA nephropathy and the Oxford classification,95,5,3,4,3
+M4U2,4,The complement alternative pathway in renal disease,80,5,3,4,3
+M4U3,4,The membranoproliferative pattern,80,5,3,4,3
+M4U4,4,Infection-related and cryoglobulinemic glomerulonephritis,70,5,3,4,3
+M5U1,5,"Lupus nephritis: classes, indices, and mimics",95,5,3,4,3
+M5U2,5,Crescentic glomerulonephritis and ANCA vasculitis,85,5,3,4,3
+M5U3,5,Anti-GBM disease and double-positive vasculitis,60,5,3,4,3
+M5U4,5,"Scleroderma, pregnancy, and the vascular mimics",60,5,3,4,3
+M6U1,6,Acute tubular injury,65,5,3,4,3
+M6U2,6,Interstitial nephritis,75,5,3,4,3
+M6U3,6,Crystal and cast nephropathies,70,5,3,4,3
+M6U4,6,Amyloidosis and the fibrillar glomerulopathies,75,5,3,4,3
+M6U5,6,Monoclonal gammopathy of renal significance,65,5,3,4,3
+M7U1,7,Cystic kidney disease,85,5,3,4,3
+M7U2,7,Adult renal epithelial tumours,95,5,3,4,4
+M7U3,7,The immunohistochemical and molecular toolkit,90,5,3,4,4
+M7U4,7,Paediatric renal tumours,85,5,3,4,3
+M7U5,7,Hereditary tumour syndromes,65,5,3,4,3
+M8U1,8,The allograft biopsy: schema and adequacy,85,5,3,4,4
+M8U2,8,T-cell-mediated rejection,75,5,3,4,3
+M8U3,8,Antibody-mediated rejection,85,5,3,4,3
+M8U4,8,Polyomavirus and other infections,70,5,3,4,3
+M8U5,8,"Calcineurin toxicity, recurrence, and chronic allograft nephropathy",75,5,3,4,3
+M9U1,9,The pattern-based approach,80,5,3,4,3
+M9U2,9,Oncocytic and cystic pair rules,75,5,3,4,3
+M9U3,9,Transplant pattern pair rules,75,5,3,4,3
+M9U4,9,"Consultation, second opinion, and the structured report",65,5,3,4,3
+M10U1,10,The differential matrix,80,5,3,4,3
+M10U2,10,"The trap taxonomy, part one",70,5,3,4,2
+M10U3,10,"The trap taxonomy, part two",70,5,3,4,2
+M10U4,10,Validation and re-derivation,65,5,3,4,2
+M11U1,11,The sign-out comment and incident review,70,5,3,4,2
+M11U2,11,"Research craft: specific aims, TRIPOD+AI, CARE",75,5,3,4,5
+M11U3,11,"Teaching craft: rubric, crash course, mentorship",70,5,3,4,2
+M11U4,11,"Audit, quality, and the honest portfolio",60,5,3,4,2
+M12U1,12,The board simulation method,75,5,3,4,2
+M12U2,12,The professor-readiness statement,60,5,3,4,2
+M12U3,12,The maintenance calendar,55,5,3,4,3

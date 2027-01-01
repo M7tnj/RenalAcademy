@@ -1,0 +1,54 @@
+title,kind,tier,url,note,verified
+KDIGO guidelines index,Guideline,Core,https://kdigo.org/guidelines/,The hub for every operative nephrology guideline. Start here each quarter.,V
+KDIGO 2021 Glomerular Diseases,Guideline,Core,https://kdigo.org/guidelines/gd,"The working standard for GN: definitions, workup, risk stratification, treatment.",V
+KDIGO 2024 Lupus Nephritis,Guideline,Core,https://kdigo.org/guidelines/lupus-nephritis,Current LN standard; multi-target therapy and new agents.,V
+KDIGO 2025 IgA Nephropathy / IgA Vasculitis,Guideline,Core,https://kdigo.org/guidelines/iga-nephropathy,MEST-C scoring and the current IgAN treatment algorithm.,V
+KDIGO 2025 ADPKD,Guideline,Core,https://kdigo.org/guidelines/autosomal-dominant-polycystic-kidney-disease-adpkd,Cystic disease standard.,V
+Banff Foundation — central repository,Guideline,Core,https://banfffoundation.org/central-repository-for-banff-classification-resources-3,"Reference guide, tables, and images for transplant pathology.",V
+WHO Classification of Tumours Online,Atlas,Core,https://tumourclassification.iarc.who.int,Browse the WHO 2022 urinary and male genital tumour classification.,V
+Beck et al. 2009 — M-type phospholipase A2 receptor as target antigen in membranous nephropathy (NEJM),Paper,Core,https://pubmed.ncbi.nlm.nih.gov/19571279/,The paper that began the antigen era in membranous nephropathy.,V
+Ronco et al. 2021 — Membranous nephropathy review,Paper,Depth,https://pubmed.ncbi.nlm.nih.gov/34593809/,"Antigen-era map of MN, with clinical correlations.",V
+van de Logt et al. 2019 — Anti-PLA2R antibodies and clinical outcome,Paper,Depth,https://pubmed.ncbi.nlm.nih.gov/31611068/,What anti-PLA2R titres do and do not predict.,V
+Pickering et al. 2013 — C3 glomerulopathy consensus report,Paper,Core,https://pmc.ncbi.nlm.nih.gov/articles/PMC3842953/,The definition that replaced MPGN type II with C3G.,V
+Jennette et al. 2013 — Chapel Hill Consensus Conference nomenclature of vasculitides,Paper,Core,https://pmc.ncbi.nlm.nih.gov/articles/PMC4029362/,Naming standard for ANCA-associated vasculitis.,P
+Roufosse et al. 2018 — Banff 2018 Reference Guide,Paper,Core,https://pmc.ncbi.nlm.nih.gov/articles/PMC7597974/,The practical summary of the Banff 2017 classification.,V
+Naesens et al. — Banff 2022 Kidney Meeting Report,Paper,Core,https://pubmed.ncbi.nlm.nih.gov/38032300/,The classification-changing Banff 2022 report.,V
+Roufosse et al. — Banff 2022 Work Plan,Paper,Depth,https://pmc.ncbi.nlm.nih.gov/articles/PMC11135910/,Companion paper: what the 2022 meeting did not change and why.,V
+TCGA — Molecular characterization of clear cell renal cell carcinoma (2013),Paper,Depth,https://pmc.ncbi.nlm.nih.gov/articles/PMC3771322/,The molecular anchor for ccRCC.,P
+Mohanty et al. 2023 — 2022 WHO urinary tract revision review,Paper,Depth,https://pubmed.ncbi.nlm.nih.gov/36084769/,Orientation to what changed in the 5th edition.,V
+TRIPOD+AI statement (BMJ 2024;385:e078378),Standard,Research,https://www.bmj.com/content/385/bmj-2023-078378,"Reporting standard for prediction models, including AI.",V
+Heptinstall's Pathology of the Kidney,Book,Core,,The reference text of medical renal pathology. Any recent edition; preview before purchase.,
+Diagnostic Pathology: Kidney Diseases (Colvin),Book,Core,,Pattern-first quick reference with excellent image plates.,
+Robbins & Cotran Pathologic Basis of Disease,Book,Core,,General pathology backbone; read the renal chapter first.,
+Brenner & Rector's The Kidney,Book,Depth,,"Nephrology depth. Choose either this or Comprehensive Clinical Nephrology, not both.",
+"Comprehensive Clinical Nephrology (Feehally, Floege et al.)",Book,Depth,,Clinically oriented nephrology; the alternative to Brenner.,
+"WHO Urinary and Male Genital Tumours, 5th ed. (2022)",Book,Core,https://publications.iarc.who.int/Book-And-Report-Series/Who-Classification-Of-Tumours/Urinary-And-Male-Genital-Tumours-2022,The operative tumour standard. Paywalled; open-access reviews substitute with the gap disclosed.,V
+How to Read a Paper (Greenhalgh),Book,Research,,The appraisal method used weekly from Month 10.,
+"The Craft of Research (Booth, Colomb, Williams)",Book,Research,,Argument and writing for the specific-aims and manuscript deliverables.,
+Intuitive Biostatistics (Motulsky),Book,Research,,Statistics without pain; supports the biostatistics units.,
+Human Protein Atlas — pathology,Atlas,Core,https://www.proteinatlas.org/pathology,"IHC patterns and expression data for CA9, CK7, AMACR, CD10, GATA3, KIT, SDHB.",D
+GDC Data Portal — TCGA-KIRC,Tool,Depth,https://portal.gdc.cancer.gov/projects/TCGA-KIRC,Clinical and molecular data for clear cell RCC.,D
+UniProt,Tool,Reference,https://www.uniprot.org,"Gene and protein pages: FH, SDHB, TSC2, DICER1, WT1, COL4A3–5, NPHS1/2.",D
+WebPathology,Atlas,Core,https://www.webpathology.com,Image galleries by diagnosis. Link was intermittently dead during the program — verify in Week 1.,D
+PathologyOutlines,Atlas,Core,https://www.pathologyoutlines.com,Structured topic pages. Returned 403 to automated checks during the program; works in a browser.,D
+PathPresenter,Atlas,Depth,https://pathpresenter.net,Whole-slide teaching sets and unknown conferences.,D
+Khan Academy — biology and physiology,Video,Core,https://www.khanacademy.org/science/biology,First-contact renal physiology before Month 1.,D
+Pathoma (Dr. Sattar),Course,Core,https://www.pathoma.com,General pathology bridge; the renal chapter is the relevant one.,D
+USCAP — meetings and on-demand courses,Course,Depth,https://www.uscap.org,Annual meeting lectures and renal evening sessions.,D
+ASN Kidney Week,Course,Depth,https://www.asn-online.org,Nephrology-side lectures; useful for the clinical correlation half.,D
+ERA — European Renal Association,Course,Depth,https://www.era-online.org,European counterpart to ASN; congress material.,V
+Arkana Laboratories — education,Course,Core,https://www.arkanalabs.com/education,Renal teaching library plus board-style quizzes — the closest free substitute for a slide set.,V
+Arkana Laboratories — quizzes,Course,Core,https://www.arkanalabs.com/education/quizzes,Case-based drills; use for the weekly S3 apply session.,V
+iBiology,Video,Depth,https://www.ibiology.org,Research talks and technique videos.,D
+MIT OpenCourseWare 7.016,Course,Reference,https://ocw.mit.edu,"Only for biology gaps, not for the core curriculum.",D
+edX 7.00x — Introduction to Biology,Course,Reference,https://www.edx.org,The same gap-filling role as OCW.,D
+CARE statement — case reports,Standard,Research,https://www.care-statement.org,Checklist for the Month 6 case report deliverable.,D
+STROBE — observational studies,Standard,Research,https://www.strobe-statement.org,Reporting checklist for cohort and case-control work.,D
+PRISMA — systematic reviews,Standard,Research,https://www.prisma-statement.org,For the next-12-months review plan.,D
+TRIPOD — checklists,Standard,Research,https://www.tripod-statement.org,Downloadable checklists for prediction-model reports.,V
+EQUATOR Network,Standard,Research,https://www.equator-network.org,Index of every reporting guideline.,V
+ICMJE recommendations,Standard,Research,https://www.icmje.org,"Authorship, conflicts, and peer review. Returned intermittent 403s to automation during the program.",D
+PubMed,Tool,Core,https://pubmed.ncbi.nlm.nih.gov/,Search and record retrieval; the reading ledger starts here.,D
+PMC — free full text,Tool,Core,https://pmc.ncbi.nlm.nih.gov/,Free full text for most open-access papers.,D
+Europe PMC,Tool,Core,https://europepmc.org,Search plus full text; useful when PubMed has only the record.,D
+NCBI Bookshelf / StatPearls,Book,Reference,https://www.ncbi.nlm.nih.gov/books/,Free clinical summaries; good for rapid orientation.,D

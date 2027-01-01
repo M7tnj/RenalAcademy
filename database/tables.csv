@@ -1,0 +1,11 @@
+id,module,title,source,columns,rows
+igan-mestc,4,Oxford MEST-C score (revised classification),"KDIGO 2025 IgA Nephropathy / IgA Vasculitis Guideline, Kidney Int 2025;108(Suppl 4S):S1–S71","[""Score"", ""Lesion"", ""Definition""]",5
+igan-treatment,4,KDIGO 2025 IgAN treatment recommendations,"KDIGO 2025 IgAN/IgAV Guideline, Section 1.4 (recommendations 1.4.4.1–1.4.4.3; practice points 1.4.2.1, 1.4.3.1–1.4.3.2)","[""Topic"", ""Recommendation"", ""Grade""]",8
+ln-classes,5,ISN/RPS lupus nephritis classes,"KDIGO 2024 Lupus Nephritis Guideline, Kidney Int 2024;105(Suppl 1S):S1–S69 (adopting the 2003 ISN/RPS classification)","[""Class"", ""Name"", ""Defining lesion""]",6
+ln-induction,5,Initial therapy of active Class III/IV lupus nephritis,"KDIGO 2024 Lupus Nephritis Guideline, Recommendation 10.2.3.1.1","[""Option"", ""Regimen"", ""Grade""]",4
+banff-lesions,8,Banff lesion scores for interstitial inflammation and tubulitis,"Roufosse et al., A 2018 Reference Guide to the Banff Classification of Renal Allograft Pathology, Transplantation 2018 (archived full text)","[""Score"", ""Definition""]",8
+banff-categories,8,Banff diagnostic categories,Banff 2018 Reference Guide (archived) and Banff 2022 Kidney Meeting Report (abstract archived),"[""Category"", ""Diagnosis""]",6
+adpkd-tolvaptan,7,When to start tolvaptan in ADPKD,"KDIGO 2025 ADPKD Guideline, Recommendation 4.1.1.1 and Figure 25, Kidney Int 2025;107(Suppl 2S):S1–S239","[""Criterion"", ""Threshold""]",3
+who-2022-changes,7,What changed in the WHO 2022 urinary and male genital classification,"Mohanty et al., The 2022 revision of the WHO classification of urinary and male genital tumours, Histopathology 2023 (abstract archived; full text paywalled)","[""Change"", ""Detail""]",7
+tcga-ccrcc,7,ccRCC molecular landmarks (TCGA 2013),"The Cancer Genome Atlas Research Network, Comprehensive molecular characterization of clear cell renal cell carcinoma, Nature 2013 (full text archived)","[""Feature"", ""Frequency / meaning""]",8
+c3g-definition,4,C3 glomerulopathy: consensus definition,"Pickering et al., C3 glomerulopathy: consensus report, Kidney Int 2013 (full text archived)","[""Element"", ""Consensus""]",5
