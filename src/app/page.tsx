@@ -8,6 +8,7 @@ import { q4 } from "@/data/q4";
 import { library, videoSearches } from "@/data/resources";
 import type { Module, Unit } from "@/data/types";
 import { useProgress, syncFromServer, setServerSync } from "@/lib/progress";
+import { withBase } from "@/lib/base";
 import { fetchMe, apiLogout, firstNameOf, type AccountUser } from "@/lib/session";
 import { lectures, lecturesForUnit, lecturesForModule, type Lecture } from "@/data/videos";
 import { imagesForUnit, realImages } from "@/data/realimages";
@@ -61,7 +62,7 @@ export default function Page() {
     fetchMe().then((me) => {
       if (cancelled) return;
       if (!me) {
-        window.location.replace("/login");
+        window.location.replace(withBase("/login"));
         return;
       }
       setUser(me);
@@ -74,7 +75,7 @@ export default function Page() {
 
   const signOut = () => {
     setServerSync(false);
-    apiLogout().finally(() => { window.location.href = "/login"; });
+    apiLogout().finally(() => { window.location.href = withBase("/login"); });
   };
 
   const unit = useMemo(() => allUnits.find((u) => u.id === unitId) || null, [unitId]);

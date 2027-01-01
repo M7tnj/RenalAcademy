@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { imageQuestions, patternQuestions, externalPractice } from "@/data/challenges";
 import { questions } from "@/data/assessments";
+import { withBase } from "@/lib/base";
 
 type Mode = "image" | "pattern" | "rapid" | "external";
 
@@ -91,7 +92,7 @@ function ImageDrill() {
       </div>
       <div className="img-grid" style={{ marginBottom: 12 }}>
         <figure className="real-fig">
-          <div className="img-box"><img src={q.image} alt={q.alt} /></div>
+          <div className="img-box"><img src={withBase(q.image)} alt={q.alt} /></div>
           <figcaption>
             <b>{q.alt}</b>
             <span className="lic">Source: {q.source}</span>

@@ -27,9 +27,11 @@ jobs:
         run: npm ci
       - name: Prepare static variant (local auth, no API routes)
         run: python3 scripts/prepare_static.py
-      - name: Build static site
-        run: cd renal-static && npm ci && EXPORT=1 npm run build
+      - name: Build static site with the repository base path
+        run: cd renal-static && npm ci && EXPORT=1 NEXT_PUBLIC_BASE_PATH=/${{ github.event.repository.name }} npm run build
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: renal-static/out

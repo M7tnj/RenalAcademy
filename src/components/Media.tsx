@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import type { Lecture } from "@/data/videos";
 import type { RealImage } from "@/data/realimages";
+import { withBase } from "@/lib/base";
 
 export function LectureCard({ lecture }: { lecture: Lecture }) {
   return (
@@ -54,7 +55,7 @@ export function RealFigure({ image, caption }: { image: RealImage; caption?: str
       <div className="img-box">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={image.thumb}
+          src={withBase(image.thumb)}
           alt={caption || image.caption || image.title}
           loading="lazy"
           onError={() => setBroken(true)}

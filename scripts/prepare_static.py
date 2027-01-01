@@ -7,8 +7,11 @@ so the login and progress UI still works without a backend.
 """
 import os, shutil
 
-SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DST = os.path.join(os.path.dirname(SRC), "renal-static")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "renal-academy")
+if not os.path.isdir(SRC):
+    SRC = ROOT
+DST = os.path.join(ROOT, "renal-static")
 
 if os.path.exists(DST):
     shutil.rmtree(DST)

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { withBase } from "@/lib/base";
 import { apiLogin, apiRegister } from "@/lib/session";
 
 const ROLES = [
@@ -59,7 +60,7 @@ export default function LoginPage() {
   useEffect(() => {
     // Already signed in? Go straight in.
     fetch("/api/auth/me", { credentials: "same-origin", cache: "no-store" })
-      .then((r) => { if (r.ok) window.location.replace("/"); })
+      .then((r) => { if (r.ok) window.location.replace(withBase("/")); })
       .catch(() => {});
   }, []);
 
@@ -83,7 +84,7 @@ export default function LoginPage() {
         setBusy(false);
         return;
       }
-      window.location.href = "/";
+      window.location.href = withBase("/");
     } catch {
       setErr("Network error — is the server reachable?");
       setBusy(false);
