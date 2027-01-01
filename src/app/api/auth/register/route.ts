@@ -3,10 +3,16 @@ import {
   SESSION_COOKIE, SESSION_TTL_S, createUser, createSession, isBlocked,
   publicUser, recordFail, clearFails,
 } from "@/lib/auth-store";
+import { sessionCookieName } from "@/lib/auth-store";
+import { sameOrigin } from "@/lib/http";
+import { sendWelcomeEmail } from "@/lib/mail";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: NextRequest) {
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
@@ -30,14 +36,28 @@ export async function POST(req: NextRequest) {
   if (password.length < 8) {
     return NextResponse.json({ error: "Password must be at least 8 characters." }, { status: 400 });
   }
+  if (name.length > 80) {
+    return NextResponse.json({ error: "Name is too long." }, { status: 400 });
+  }
+  if (email.length > 254) {
+    return NextResponse.json({ error: "Email is too long." }, { status: 400 });
+  }
+  if (role.length > 40) {
+    return NextResponse.json({ error: "Role is too long." }, { status: 400 });
+  }
+  if (password.length > 200) {
+    return NextResponse.json({ error: "Password is too long." }, { status: 400 });
+  }
 
   try {
     const user = createUser(name, email, role, password);
     const token = createSession(user.email);
     clearFails(throttleKey);
-    const res = NextResponse.json({ user: publicUser(user) });
+    // Best effort: a mail failure must never block the account.
+    const mail = await sendWelcomeEmail({ name: user.name, email: user.email, role: user.role });
+    const res = NextResponse.json({ user: publicUser(user), mail });
     const secure = (req.headers.get("x-forwarded-proto") || "") === "https";
-    res.cookies.set(SESSION_COOKIE, token, {
+    res.cookies.set(sessionCookieName(secure), token, {
       httpOnly: true, sameSite: "lax", secure, maxAge: SESSION_TTL_S, path: "/",
     });
     return res;

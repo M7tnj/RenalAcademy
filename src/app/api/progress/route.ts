@@ -1,19 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
-import { SESSION_COOKIE, sessionUser, getUserProgress, setUserProgress } from "@/lib/auth-store";
+import { sessionUser, getUserProgress, setUserProgress, readSessionCookie } from "@/lib/auth-store";
+import { sameOrigin } from "@/lib/http";
 
 function unauthorized() {
   return NextResponse.json({ error: "Not signed in." }, { status: 401 });
 }
 
 export async function GET(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE)?.value;
+  const token = readSessionCookie(req.cookies);
   const user = sessionUser(token);
   if (!user) return unauthorized();
   return NextResponse.json({ progress: getUserProgress(user.email) });
 }
 
 export async function PUT(req: NextRequest) {
-  const token = req.cookies.get(SESSION_COOKIE)?.value;
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
+  const token = readSessionCookie(req.cookies);
   const user = sessionUser(token);
   if (!user) return unauthorized();
 

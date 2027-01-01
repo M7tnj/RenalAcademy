@@ -24,11 +24,11 @@ jobs:
           node-version: 20
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Prepare static variant (local auth, no API routes)
         run: python3 scripts/prepare_static.py
       - name: Build static site with the repository base path
-        run: cd renal-static && npm ci && EXPORT=1 NEXT_PUBLIC_BASE_PATH=/${{ github.event.repository.name }} npm run build
+        run: cd renal-static && npm install && EXPORT=1 NEXT_PUBLIC_BASE_PATH=/${{ github.event.repository.name }} npm run build
       - uses: actions/configure-pages@v5
         with:
           enablement: true

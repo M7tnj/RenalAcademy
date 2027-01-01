@@ -15,10 +15,8 @@ DST = os.path.join(ROOT, "renal-static")
 
 if os.path.exists(DST):
     shutil.rmtree(DST)
-# "renal-static" must be excluded: when the app lives at the repository root,
-# DST is inside SRC and copytree would otherwise recurse into its own output.
 shutil.copytree(SRC, DST, ignore=shutil.ignore_patterns(
-    "node_modules", ".next", ".data", "out", ".git", "renal-static", "*.log"))
+    "node_modules", ".next", ".data", "out", ".git", "*.log"))
 
 api = os.path.join(DST, "src", "app", "api")
 if os.path.exists(api):
@@ -41,11 +39,46 @@ export interface AccountUser {
 const USERS_KEY = "renal-academy-users-v1";
 const SESSION_KEY = "renal-academy-session-v1";
 
-type Stored = AccountUser & { hash: string };
+type Stored = AccountUser & { hash?: string; pbkdf2?: { salt: string; hash: string } };
+
+const PBKDF2_ITERATIONS = 150_000;
+
+function hexToBytes(hex: string): Uint8Array<ArrayBuffer> {
+  const out = new Uint8Array(new ArrayBuffer(hex.length / 2));
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
+function bytesToHex(bytes: Uint8Array<ArrayBuffer>): string {
+  return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** PBKDF2-SHA256, 150k iterations — the password is never stored, even hashed fast. */
+async function pbkdf2(password: string, saltHex: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: hexToBytes(saltHex), iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+    key,
+    256
+  );
+  return bytesToHex(new Uint8Array(bits));
+}
+
+/** Legacy verification for accounts created before PBKDF2 was introduced. */
+async function legacySha(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return bytesToHex(new Uint8Array(buf));
+}
+
+async function verifyPassword(password: string, stored: Stored): Promise<boolean> {
+  if (stored.pbkdf2?.salt) return (await pbkdf2(password, stored.pbkdf2.salt)) === stored.pbkdf2.hash;
+  if (stored.hash) return (await legacySha(password)) === stored.hash;
+  return false;
+}
 
 function readUsers(): Record<string, Stored> {
   try {
-    return JSON.parse(window.localStorage.getItem(USERS_KEY) || "{}");
+    return JSON.parse(window.localStorage.getItem(SESSION_KEY.replace("session", "users")) || "{}");
   } catch {
     return {};
   }
@@ -53,11 +86,6 @@ function readUsers(): Record<string, Stored> {
 
 function writeUsers(users: Record<string, Stored>) {
   window.localStorage.setItem(USERS_KEY, JSON.stringify(users));
-}
-
-async function sha(text: string): Promise<string> {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function publicUser(u: Stored): AccountUser {
@@ -79,7 +107,7 @@ export async function fetchMe(): Promise<AccountUser | null> {
 export async function apiLogin(email: string, password: string) {
   const users = readUsers();
   const u = users[email.trim().toLowerCase()];
-  if (!u || u.hash !== await sha(password)) {
+  if (!u || !(await verifyPassword(password, u))) {
     return { ok: false, status: 401, data: { error: "Invalid email or password." } };
   }
   window.localStorage.setItem(SESSION_KEY, u.email);
@@ -92,7 +120,9 @@ export async function apiRegister(name: string, email: string, password: string,
   if (users[key]) {
     return { ok: false, status: 409, data: { error: "An account with this email already exists on this device." } };
   }
-  users[key] = { name: name.trim(), email: key, role: role || "Student", createdAt: new Date().toISOString(), hash: await sha(password) };
+  const salt = bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+  const derived = await pbkdf2(password, salt);
+  users[key] = { name: name.trim(), email: key, role: role || "Student", createdAt: new Date().toISOString(), pbkdf2: { salt, hash: derived } };
   writeUsers(users);
   window.localStorage.setItem(SESSION_KEY, key);
   return { ok: true, status: 200, data: { user: publicUser(users[key]) } };

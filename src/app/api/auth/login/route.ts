@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   SESSION_COOKIE, SESSION_TTL_S, getUser, verifyPassword, createSession,
-  isBlocked, publicUser, recordFail, clearFails,
+  isBlocked, publicUser, recordFail, clearFails, sessionCookieName,
 } from "@/lib/auth-store";
+import { sameOrigin } from "@/lib/http";
 
 export async function POST(req: NextRequest) {
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: "Cross-origin request rejected." }, { status: 403 });
+  }
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
@@ -27,7 +31,7 @@ export async function POST(req: NextRequest) {
   const token = createSession(user.email);
   const res = NextResponse.json({ user: publicUser(user) });
   const secure = (req.headers.get("x-forwarded-proto") || "") === "https";
-  res.cookies.set(SESSION_COOKIE, token, {
+  res.cookies.set(sessionCookieName(secure), token, {
     httpOnly: true, sameSite: "lax", secure, maxAge: SESSION_TTL_S, path: "/",
   });
   return res;

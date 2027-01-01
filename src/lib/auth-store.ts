@@ -1,4 +1,5 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
+import { decryptString, encryptString, dataDir as storeDataDir } from "./crypto";
 import fs from "fs";
 import path from "path";
 
@@ -14,6 +15,16 @@ import path from "path";
  */
 
 export const SESSION_COOKIE = "renal_session";
+
+/** Browsers reserve the __Host- prefix for cookies that are Secure, Path=/ and domain-less. */
+export function sessionCookieName(secure: boolean): string {
+  return secure ? `__Host-${SESSION_COOKIE}` : SESSION_COOKIE;
+}
+
+/** Read the session cookie from either name (https deployments use the __Host- prefix). */
+export function readSessionCookie(cookies: { get(name: string): { value: string } | undefined }): string | undefined {
+  return cookies.get(`__Host-${SESSION_COOKIE}`)?.value || cookies.get(SESSION_COOKIE)?.value;
+}
 export const SESSION_TTL_S = 30 * 24 * 3600; // 30 days
 const SESSION_TTL_MS = SESSION_TTL_S * 1000;
 
@@ -36,14 +47,14 @@ type SessionDB = Record<string, StoredSession>;
 type ProgressDB = Record<string, unknown>;
 
 function dataDir(): string {
-  const dir = process.env.DATA_DIR || path.join(process.cwd(), ".data");
-  fs.mkdirSync(dir, { recursive: true });
-  return dir;
+  return storeDataDir();
 }
 
 function readJSON<T>(file: string, fallback: T): T {
   try {
     const raw = fs.readFileSync(file, "utf8");
+    const dec = decryptString(raw);
+    if (dec !== null) return JSON.parse(dec) as T;
     return JSON.parse(raw) as T;
   } catch {
     return fallback;
@@ -52,7 +63,7 @@ function readJSON<T>(file: string, fallback: T): T {
 
 function writeJSON(file: string, data: unknown): void {
   const tmp = file + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 1), "utf8");
+  fs.writeFileSync(tmp, encryptString(JSON.stringify(data)), "utf8");
   fs.renameSync(tmp, file);
 }
 
@@ -119,6 +130,13 @@ export interface PublicUser {
 
 export function publicUser(u: StoredUser): PublicUser {
   return { name: u.name, email: u.email, role: u.role, createdAt: u.createdAt };
+}
+
+/** Account list for the admin view — public fields only, never the password hash. */
+export function listUsers(): PublicUser[] {
+  return Object.values(loadUsers())
+    .map(publicUser)
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
 }
 
 /* ---------------- sessions ---------------- */
